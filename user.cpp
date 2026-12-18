@@ -3,6 +3,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cctype>
+
 using namespace std;
 
 static bool equalsIgnoreCase(const string &a, const string &b) {
