@@ -1,6 +1,8 @@
 #ifndef APPOINTMENT_H
 #define APPOINTMENT_H
 #include "Common.h"
+
+
 void bookAppointment(User users[], int userCount, Barber barbers[], int barberCount, Appointment appointments[], int &appointmentCount, int loggedInIndex);
 void cancelAppointment(Appointment appointments[], int appointmentCount, int customerId);
 void checkAvailableSlots(Barber barbers[], int barberCount, Appointment appointments[], int appointmentCount);
