@@ -3,19 +3,47 @@
 #include <iostream>
 using namespace std;
 
+// Available appointment times for the barber shop.
+// The gap between 12:00 and 14:00 leaves room for the lunch break.
 const int SLOT_COUNT = 8;
-const string SLOTS[SLOT_COUNT] = {"09:00", "10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00"};
+
+const string SLOTS[SLOT_COUNT] = {
+
+    "09:00", "10:00", "11:00", "12:00",
+    "14:00", "15:00", "16:00", "17:00"
+ };
+
+// Finds an active barber using their ID.
+// Returns the array index if found, or -1 if no match exists.
 
 static int findBarberIndex(Barber barbers[], int count, int id) {
-    for (int i = 0; i < count; i++) if (barbers[i].id == id && barbers[i].active) return i;
-    return -1;
-}
+    for (int i = 0; i < count; i++)
+      if (barbers[i].id == id && barbers[i].active) 
+         return i;
 
-static bool isSlotTaken(Appointment appointments[], int appointmentCount, int barberId, const string &date, const string &time) {
-    for (int i = 0; i < appointmentCount; i++)
-        if (appointments[i].active && appointments[i].barberId == barberId &&
-            appointments[i].date == date && appointments[i].time == time) return true;
-    return false;
+
+      return -1;
+
+}
+// Checks whether an active appointment already occupies
+// the requested barber's time slot on the selected date.
+
+static bool isSlotTaken(
+     Appointment appointments[],
+     int appointmentCount,
+     int barberId,
+     const string &date,
+     const string &time
+     )
+       {
+     for (int i = 0; i < appointmentCount; i++)
+        if (appointments[i].active &&
+             appointments[i].barberId == barberId &&
+             appointments[i].date == date && 
+             appointments[i].time == time)
+             return true;
+
+     return false;
 }
 
 int estimateWaitingTime(Appointment appointments[], int appointmentCount, int barberId, const string &date, const string &time) {
